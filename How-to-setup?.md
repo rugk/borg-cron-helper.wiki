@@ -39,7 +39,50 @@ To disable this feature, set [`RUN_PID_DIR`](../blob/master/borgcron.sh#L10) to 
 
 The [`databasedump.sh`](../blob/master/tools/databasedump.sh) script can be used to dump your database(s) into a dir before executing the backup. You can do this either directly before running the backup by including [`databasedump.sh`](tools/databasedump.sh) in your config file, or you can setup a new cron job using another user, who is allowed to dump the databases into a dir. The cron job should, of course, be executed before executing the actual backup.
 
-## 6. Setup cron/anacron/systemd timers
+## 6. Setup notifications (optional)
+
+If you use a desktop system (Xorg or Wayland) and want to get notifications of your service, you may need some configuration. First, if you run borg-cron-helper as the same user as you want to see the notifications, you do not need to change anything, it should work out of the box. If not just add the `DISPLAY=:0` variable to your borg script.
+However, if you execute borg under, let's say, `root`, you may need some setup your sytem.
+
+1. First, allow the user to communicate via DBUS. To do so, add this to your `/etc/dbus-1/session-local.conf` (if the file is not there, create it):
+```xml
+<busconfig>
+	<policy context="default">
+		<allow user="<user running borg>"/>
+	</policy>
+</busconfig>
+```
+
+2. In the borg script you need to set, at least:
+```shell
+# variable from user where notification should be shown, is usually static
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+```
+
+If it does not work, you may need to set `export DISPLAY=:0`
+
+3. In some cases (e.g. when using Wayland) you may additionally need to allow the user to access your Xorg server. Note that only root should be allowed to do that or a user, who is really only running borg.
+As the user **where the notification should be shown** execute: `xhost +SI:localuser:<user running borg>` This has to be done at each login, as the setting does not persist.
+Alternatively use su to execute zenity as the user, where the notification should be shown. For this a `zenityProxy` function is built-in:
+```
+zenityProxy() {
+	if [ -z "$1" ]; then # let script verify this proxy is there
+		return 0 # (true)
+	fi
+
+	# execute command as diferrent user
+	su <notification user> -c "zenity $*"
+}
+```
+As this makes use of su, it of course only works for `root`. If you want to do it in a complicated way, you could use `sudo` and edit your sudoers file to allow a different user to use sudo. Just make sure, you keep your system secure.
+
+Or [try to get and set the XAUTHORITY variable](https://unix.stackexchange.com/questions/10121/open-a-window-on-a-remote-x-display-why-cannot-open-display#answer-10126). In older versions this is been `/home/<notification user>/.Xauthority`.
+
+This has been tested with a systemd-enabled distro. Further tests and adjustions are very much appreciated.
+
+4. Finally, the easiest step: If you want to see the borg icon in your notification, enable `GUI_OVERWRITE_ICON` in the config and adjust its path to the absolute (i.e. full) path to the `borg.png`. Note that the file *must be readable* by the user, where the notification should be shown.
+
+## 7. Setup cron/anacron/systemd timers
 
 Finally test the backup process. Then add the cron entry for the script (use the `crontab -e` command to edit the files): 
 ```
@@ -49,7 +92,7 @@ RANDOM_DELAY=120
 ```
 
 Or anacron creating the following file in `/etc/cron.daily`, `/etc/cron.weekly` or similar:
-``` 
+```
 #!/bin/sh
 /path/to/borgcron_starter.sh >> /var/log/borg/allbackups.log 2>&1
 ```
@@ -63,6 +106,6 @@ Alternatively you can also use systemd:
 
 You can test the execution with `systemctl start borg`.
 
-## 7. Setup logrotate
+## 8. Setup logrotate
 If you use a logfile to save the output, you may also use logrotate to remove old logs. Just put the [`logrotate`](../blob/master/system/logrotate) into `/etc/logrotate.d`.
 
