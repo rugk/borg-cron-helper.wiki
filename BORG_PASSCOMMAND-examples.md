@@ -1,3 +1,6 @@
+Here are some (additional) examples on how you can use `export BORG_PASSCOMMAND`.
+For more examples (e.g. how to use the keyrings) see [the official documentation](https://borgbackup.readthedocs.io/en/stable/faq.html#how-can-i-specify-the-encryption-passphrase-programmatically).
+
 ## Read from file
 
 * + easy, fast
@@ -18,6 +21,4 @@ zenity --password --title 'BorgBackup password for \"$BACKUP_NAME\"' --name=borg
 ```
 
 `2> /dev/null` is needed to [suppress an annoying error message](https://askubuntu.com/questions/896935/how-to-make-zenity-transient-parent-warning-disappear-permanently) of zenity. It may, however, also supress other important error messages, so if you are facing problems, try to run it without it.
-
-(currently fails, see https://github.com/borgbackup/borg/issues/3050)
 

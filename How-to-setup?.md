@@ -64,7 +64,7 @@ If it does not work, you may need to set `export DISPLAY=:0`
 3. In some cases (e.g. when using Wayland) you may additionally need to allow the user to access your Xorg server. Note that only root should be allowed to do that or a user, who is really only running borg.
 As the user **where the notification should be shown** execute: `xhost +SI:localuser:<user running borg>` This has to be done at each login, as the setting does not persist.
 Alternatively use su to execute zenity as the user, where the notification should be shown. For this a `zenityProxy` function is built-in:
-```
+```shell
 zenityProxy() {
 	if [ -z "$1" ]; then # let script verify this proxy is there
 		return 0 # (true)
