@@ -59,7 +59,7 @@ However, if you execute borg under, let's say, `root`, you may need some setup y
 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
 ```
 
-If it does not work, you may need to set `export DISPLAY=:0`.
+    If it does not work, you may need to set `export DISPLAY=:0`.
 
 3. In some cases (e.g. when using Wayland) you may additionally need to allow the user to access your Xorg server. Note that only root should be allowed to do that or a user, who is really only running borg.
 As the user **where the notification should be shown** execute: `xhost +SI:localuser:<user running borg>` This has to be done at each login, as the setting does not persist.
@@ -76,10 +76,10 @@ zenityProxy() {
 ```
 As this makes use of su, it of course only works for `root`. If you want to do it in a complicated way, you could use `sudo` and edit your sudoers file to allow a different user to use sudo. Just make sure, you keep your system secure.
 
-Or [try to get and set the XAUTHORITY variable](https://unix.stackexchange.com/questions/10121/open-a-window-on-a-remote-x-display-why-cannot-open-display#answer-10126). In older versions this is been `/home/<notification user>/.Xauthority`.
+    Or [try to get and set the XAUTHORITY variable](https://unix.stackexchange.com/questions/10121/open-a-window-on-a-remote-x-display-why-cannot-open-display#answer-10126). In older versions this is been `/home/<notification user>/.Xauthority`.
 
-This has been tested with a systemd-enabled distro. Further tests and adjustions are very much appreciated.
-If you do not want to hardcode the user you can use [this function](https://gist.github.com/rugk/8f90469c96b720641d7f438cf1bef863) to get all active users. Note that however, in this case, the `DBUS_SESSION_BUS_ADDRESS` address may be different and you may need to get the correct one for the user. If you want to include all users you can just use the command `users`. But you may also need to adjust the `DBUS_SESSION_BUS_ADDRESS` variable (try `DBUS_SESSION_BUS_ADDRESS=$( su <notification user> -c 'echo $DBUS_SESSION_BUS_ADDRESS' )`).
+    This has been tested with a systemd-enabled distro. Further tests and adjustions are very much appreciated.
+    If you do not want to hardcode the user you can use [this function](https://gist.github.com/rugk/8f90469c96b720641d7f438cf1bef863) to get all active users. Note that however, in this case, the `DBUS_SESSION_BUS_ADDRESS` address may be different and you may need to get the correct one for the user. If you want to include all users you can just use the command `users`. But you may also need to adjust the `DBUS_SESSION_BUS_ADDRESS` variable (try `DBUS_SESSION_BUS_ADDRESS=$( su <notification user> -c 'echo $DBUS_SESSION_BUS_ADDRESS' )`).
 
 4. Finally, the easiest step: If you want to see the borg icon in your notification, enable `GUI_OVERWRITE_ICON` in the config and adjust its path to the absolute (i.e. full) path to the `borg.png`. Note that the file *must be readable* by the user, where the notification should be shown.
 
