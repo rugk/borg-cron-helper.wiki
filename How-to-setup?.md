@@ -45,13 +45,14 @@ If you use a desktop system (Xorg or Wayland) and want to get notifications of y
 However, if you execute borg under, let's say, `root`, you may need some setup your sytem.
 
 1. First, allow the user to communicate via DBUS. To do so, add this to your `/etc/dbus-1/session-local.conf` (if the file is not there, create it):
-```xml
-<busconfig>
-	<policy context="default">
-		<allow user="<user running borg>"/>
-	</policy>
-</busconfig>
-```
+   ```xml
+   <busconfig>
+   	<policy context="default">
+   		<allow user="root"/>
+   	</policy>
+   </busconfig>
+   ```
+   This used `root` as the user, where borg is executed.
 
 2. In the borg script you need to set, at least:
 ```shell
