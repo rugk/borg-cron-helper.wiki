@@ -55,27 +55,27 @@ However, if you execute borg under, let's say, `root`, you may need some setup y
    This used `root` as the user, where borg is executed.
 
 2. In the borg script you need to set, at least:
-```shell
-# variable from user where notification should be shown, is usually static
-DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
-```
+    ```shell
+    # variable from user where notification should be shown, is usually static
+    DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+    ```
 
     If it does not work, you may need to set `export DISPLAY=:0`.
 
 3. In some cases (e.g. when using Wayland) you may additionally need to allow the user to access your Xorg server. Note that only root should be allowed to do that or a user, who is really only running borg.
-As the user **where the notification should be shown** execute: `xhost +SI:localuser:<user running borg>` This has to be done at each login, as the setting does not persist.
-Alternatively use su to execute zenity as the user, where the notification should be shown. For this a `zenityProxy` function is built-in:
-```shell
-zenityProxy() {
-	if [ -z "$1" ]; then # let script verify this proxy is there
-		return 0 # (true)
-	fi
-
-	# execute command as different user
-	su <notification user> -c "zenity $*"
-}
-```
-As this makes use of su, it of course only works for `root`. If you want to do it in a complicated way, you could use `sudo` and edit your sudoers file to allow a different user to use sudo. Just make sure, you keep your system secure.
+    As the user **where the notification should be shown** execute: `xhost +SI:localuser:<user running borg>` This has to be done at each login, as the setting does not persist.
+    Alternatively use su to execute zenity as the user, where the notification should be shown. For this a `zenityProxy` function is built-in:
+    ```shell
+    zenityProxy() {
+    	if [ -z "$1" ]; then # let script verify this proxy is there
+    		return 0 # (true)
+    	fi
+    
+    	# execute command as different user
+    	su <notification user> -c "zenity $*"
+    }
+    ```
+    As this makes use of su, it of course only works for `root`. If you want to do it in a complicated way, you could use `sudo` and edit your sudoers file to allow a different user to use sudo. Just make sure, you keep your system secure.
 
     Or [try to get and set the XAUTHORITY variable](https://unix.stackexchange.com/questions/10121/open-a-window-on-a-remote-x-display-why-cannot-open-display#answer-10126). In older versions this is been `/home/<notification user>/.Xauthority`.
 
