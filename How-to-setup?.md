@@ -16,7 +16,7 @@ To use the logging and reporting functionality, you have to create some dirs. Th
 
 1. For logging: Create `/var/log/borg` with appropriate permissions.
 2. Create a subdirectry called `/var/log/borg/last` (configurable as [`LAST_BACKUP_DIR`](../blob/master/borgcron.sh#L9)). There the `.time` files will be written to containing the tiome of the last backup execution.
-3. Include/add the [`tools/checklastbackup.sh`](../blob/master/tools/checklastbackup.sh) script to your `~/.bashrc`, `~/.zshrc` or similar, depending on your shell). It will read the `.time` files to display the time of the last execution of your backups, when you login into your shell. You may also adjust the time period ([`CRITICAL_TIME`](tools/checklastbackup.sh#L8)) in order to get a notification, if no successful backup has been made within that time.
+3. Include/add the [`tools/checklastbackup.sh`](../blob/master/tools/checklastbackup.sh) script to your `~/.bashrc`, `~/.zshrc` or similar, depending on your shell). It will read the `.time` files to display the time of the last execution of your backups, when you login into your shell. You may also adjust the time period ([`CRITICAL_TIME`](../blob/master/tools/checklastbackup.sh#L8)) in order to get a notification, if no successful backup has been made within that time.
 
 ## 4. Setup local log (optional)
 
