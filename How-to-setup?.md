@@ -105,6 +105,7 @@ Alternatively you can also use systemd:
 1. Copy the [`borg.service`](../blob/master/system/borg.service) and [`borg.timer`](../blob/master/system/borg.timer) scripts to `/etc/systemd/system`.
 2. Adjust the files, especially the `User` and `Group` in the service file.
 3. Enable the timer: `systemctl enable borg.timer`
+4. Start the timer: `systemctl start borg.timer`
 
 You can test the execution with `systemctl start borg`.
 
