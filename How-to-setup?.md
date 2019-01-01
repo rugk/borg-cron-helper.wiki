@@ -60,6 +60,8 @@ However, if you execute borg under, let's say, `root`, you may need some setup y
    ```
   
    The scripts tries to find the currently logged in and active user in a graphical user session and sends the notification to them. Additionally, you can set `FALLBACK_NOTIFICATION_USER` to a username to use as a fallback, if that does not work.
+   
+   Note that the script requires you to either be able to `su` or (if installed) `sudo` to the user, where to show the notification.
     
    If you do not want to use the included `zenityProxy.sh`, here you [can find the old instructions on how to do it manually, here](https://gist.github.com/rugk/af78c111267fb41e86259c0b46fb4a87).
 
