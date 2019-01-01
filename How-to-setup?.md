@@ -41,8 +41,8 @@ The [`databasedump.sh`](../blob/master/tools/databasedump.sh) script can be used
 
 ## 6. Setup notifications (optional)
 
-If you use a desktop system (Xorg or Wayland) and want to get notifications of your service, you may need some configuration. First, if you run borg-cron-helper as the same user as you want to see the notifications, you do not need to change anything, it should work out of the box. If not just add the `DISPLAY=:0` variable to your borg script.
-However, if you execute borg under, let's say, `root`, you may need some setup your sytem.
+If you use a desktop system (Xorg or Wayland) and want to get notifications of your service, you may need some configuration. First, if you run borg-cron-helper as the same user as you want to see the notifications, you do not need to change anything, it should work out of the box.
+However, if you execute borg under, let's say, `root`, you may need some setup your system:
 
 1. First, allow the user to communicate via DBUS. To do so, add this to your `/etc/dbus-1/session-local.conf` (if the file is not there, create it):
    ```xml
@@ -54,35 +54,16 @@ However, if you execute borg under, let's say, `root`, you may need some setup y
    ```
    This used `root` as the user, where borg is executed.
 
-2. In the borg script you need to set, at least:
-    ```shell
-    # variable from user where notification should be shown, is usually static
-    DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
-    ```
-
-    If it does not work, you may need to set `export DISPLAY=:0`.
-
-3. In some cases (e.g. when using Wayland) you may additionally need to allow the user to access your Xorg server. Note that only root should be allowed to do that or a user, who is really only running borg.
-    As the user **where the notification should be shown** execute: `xhost +SI:localuser:<user running borg>` This has to be done at each login, as the setting does not persist.
-    Alternatively use su to execute zenity as the user, where the notification should be shown. For this a `zenityProxy` function is built-in:
-    ```shell
-    zenityProxy() {
-    	if [ -z "$1" ]; then # let script verify this proxy is there
-    		return 0 # (true)
-    	fi
+2. In the borg script you need to enable the line to include the `zenityProxy.sh`:
+   ```sh
+   . "$( dirname "$0" )/tools/zenityProxy.sh"
+   ```
+  
+   The scripts tries to find the currently logged in and active user in a graphical user session and sends the notification to them. Additionally, you can set `FALLBACK_NOTIFICATION_USER` to a username to use as a fallback, if that does not work.
     
-    	# execute command as different user
-    	su <notification user> -c "zenity $*"
-    }
-    ```
-    As this makes use of su, it of course only works for `root`. If you want to do it in a complicated way, you could use `sudo` and edit your sudoers file to allow a different user to use sudo. Just make sure, you keep your system secure.
+   If you do not want to use the included `zenityProxy.sh`, here you [can find the old instructions on how to do it manually, here](https://gist.github.com/rugk/af78c111267fb41e86259c0b46fb4a87).
 
-    Or [try to get and set the XAUTHORITY variable](https://unix.stackexchange.com/questions/10121/open-a-window-on-a-remote-x-display-why-cannot-open-display#answer-10126). In older versions this is been `/home/<notification user>/.Xauthority`.
-
-    This has been tested with a systemd-enabled distro. Further tests and adjustions are very much appreciated.
-    If you do not want to hardcode the user you can use [this function](https://gist.github.com/rugk/8f90469c96b720641d7f438cf1bef863) to get all active users. Note that however, in this case, the `DBUS_SESSION_BUS_ADDRESS` address may be different and you may need to get the correct one for the user. If you want to include all users you can just use the command `users`. But you may also need to adjust the `DBUS_SESSION_BUS_ADDRESS` variable (try `DBUS_SESSION_BUS_ADDRESS=$( su <notification user> -c 'echo $DBUS_SESSION_BUS_ADDRESS' )`).
-
-4. Finally, the easiest step: If you want to see the borg icon in your notification, enable `GUI_OVERWRITE_ICON` in the config and adjust its path to the absolute (i.e. full) path to the `borg.png`. Note that the file *must be readable* by the user, where the notification should be shown.
+3. Finally, the easiest step: If you want to see the borg icon in your notification, enable `GUI_OVERWRITE_ICON` in the config and adjust its path to the absolute (i.e. full) path to the `borg.png`. Note that the file *must be readable* by the user, where the notification should be shown.
 
 ## 7. Setup cron/anacron/systemd timers
 
