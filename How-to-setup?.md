@@ -26,7 +26,7 @@ By default `RUN_PID_DIR`, where the PID files are saved, is set to `/var/run`. I
 
 In order to do the second, we provide some scripts:
 * If you use systemd, copy the [`tmpfile`](../blob/master/system/tmpfile) configuration file to `/usr/lib/tmpfiles.d` (suggested name: `borg.conf`) and adjust the username/group in the script to match the user, you are running the backup.
-* If you use init.d, copy the [`init`](../blob/master/system/init) script to `/etc/init.d` (suggested name: `borg`), make it executable (`chmod +x`) if necessary and enable it (`update-rc.d borg defaults`).
+* If you use init.d, copy the [`init`](../blob/master/system/init.sh) script to `/etc/init.d` (suggested name: `borg`), make it executable (`chmod +x`) if necessary and enable it (`update-rc.d borg defaults`).
 
 The script also tries to create the dirs by itself, but this may only be the last fallback and certainly only works for the default configuration when it is running as root.
 
