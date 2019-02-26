@@ -37,7 +37,7 @@ To disable this feature, set [`RUN_PID_DIR`](../blob/master/borgcron.sh#L10) to 
 
 ## 5. Setup MySQL dump (optional)
 
-The [`databasedump.sh`](../blob/master/tools/databasedump.sh) script can be used to dump your database(s) into a dir before executing the backup. You can do this either directly before running the backup by including [`databasedump.sh`](tools/databasedump.sh) in your config file, or you can setup a new cron job using another user, who is allowed to dump the databases into a dir. The cron job should, of course, be executed before executing the actual backup.
+The [`databasedump.sh`](../blob/master/tools/databasedump.sh) script can be used to dump your database(s) into a dir before executing the backup. You can do this either directly before running the backup by including [`databasedump.sh`](../blob/master/tools/databasedump.sh) in your config file, or you can setup a new cron job using another user, who is allowed to dump the databases into a dir. The cron job should, of course, be executed before executing the actual backup.
 
 ## 6. Setup notifications (optional)
 
