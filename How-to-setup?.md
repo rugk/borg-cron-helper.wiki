@@ -90,6 +90,8 @@ Alternatively you can also use systemd:
 3. Enable the timer: `systemctl enable borg.timer`
 4. Start the timer: `systemctl start borg.timer`
 
+The borg service starts, after the network is online. By default the service won't start on an offline device.
+
 You can test the execution with `systemctl start borg`.
 
 ## 8. Setup logrotate
