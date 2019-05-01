@@ -41,6 +41,8 @@ The [`databasedump.sh`](../blob/master/tools/databasedump.sh) script can be used
 
 ## 6. Setup notifications (optional)
 
+By default, borgcron tries to show notifications via [`zenity`](https://en.wikipedia.org/wiki/Zenity), if it is installed. By default it only does so for the _currently logged in user_ that is running the borgcron backup and if a display is "connected"/used (the `DISPLAY` variable is there).
+
 If you use a desktop system (Xorg or Wayland) and want to get notifications of your service, you may need some configuration. First, if you run borg-cron-helper as the same user as you want to see the notifications, you do not need to change anything, it should work out of the box.
 However, if you execute borg under, let's say, `root`, you may need some setup your system:
 
@@ -66,6 +68,8 @@ However, if you execute borg under, let's say, `root`, you may need some setup y
    If you do not want to use the included `zenityProxy.sh`, here you [can find the old instructions on how to do it manually, here](https://gist.github.com/rugk/af78c111267fb41e86259c0b46fb4a87).
 
 3. Finally, the easiest step: If you want to see the borg icon in your notification, enable `GUI_OVERWRITE_ICON` in the config and adjust its path to the absolute (i.e. full) path to the `borg.png`. Note that the file *must be readable* by the user, where the notification should be shown.
+
+If it still does not work, maybe your backup user does not have any `DISPLAY` variable set. In such a case, consider overwriting the function [`guiCanShowNotifications`](https://github.com/rugk/borg-cron-helper/blob/8fc4a98a020c042c2bbb7378deb106fa9680ce3c/borgcron.sh#L261-L271), so it always returns "true". (i.e. `guiCanShowNotifications() {return 0}`)
 
 ## 7. Setup cron/anacron/systemd timers
 
