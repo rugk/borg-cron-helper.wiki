@@ -43,7 +43,7 @@ The [`databasedump.sh`](../blob/master/tools/databasedump.sh) script can be used
 
 By default, borgcron tries to show notifications via [`zenity`](https://en.wikipedia.org/wiki/Zenity), if it is installed. By default it only does so for the _currently logged in user_ that is running the borgcron backup and if a display is "connected"/used (the `DISPLAY` variable is there).
 
-If you use a desktop system (Xorg or Wayland) and want to get notifications of your service, you may need some configuration. First, if you run borg-cron-helper as the same user as you want to see the notifications, you do not need to change anything, it should work out of the box.
+If you use a desktop system (Xorg or Wayland) and want to get notifications of your service, you may need some configuration. First, if you run borg-cron-helper as the same user as you want to see the notifications, you **do not need to change anything**, it should work out of the box.
 However, if you execute borg under, let's say, `root`, you may need some setup your system:
 
 1. First, allow the user to communicate via DBUS. To do so, add this to your `/etc/dbus-1/session-local.conf` (if the file is not there, create it):
@@ -54,7 +54,8 @@ However, if you execute borg under, let's say, `root`, you may need some setup y
    	</policy>
    </busconfig>
    ```
-   This used `root` as the user, where borg is executed.
+   This used `root` as the user, where borg is executed. Also mind to **adjust the permissions** of the config file to match the one of the existing `/etc/dbus-1/session.conf` file, e.g. (`chmod --reference=` is handy here.)
+   If you do mistakes in the dbus configuration here, your system may not properly boot when you restart it!
 
 2. In the borg script you need to enable the line to include the `zenityProxy.sh`:
    ```sh
